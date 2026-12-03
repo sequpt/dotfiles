@@ -21,7 +21,21 @@ XDG_DATA_DIRS="${XDG_DATA_DIRS:-"/usr/local/share/:/usr/share/"}"; export XDG_DA
 XDG_DATA_HOME="${XDG_DATA_HOME:-"$HOME/.local/share"}"; export XDG_DATA_HOME
 XDG_STATE_HOME="${XDG_STATE_HOME:-"$HOME/.local/state"}"; export XDG_STATE_HOME
 
-# Add "$HOME/.local/bin" to PATH.
+# Append `$HOME/.local/bin` to `$PATH`.
+# `PATH` must not end with a colon (`:`) to prevent the shell from looking in
+# the current directory if the binary isn't found in the previous paths.
 if [ -d "$HOME/.local/bin" ]; then
-    PATH="$HOME/.local/bin:$PATH"
+    export PATH="$PATH:$HOME/.local/bin"
+fi
+
+# Append `$XDG_DATA_HOME/man` to `$MANPATH`.
+# If `$MANPATH` starts wit a colon (`:`), it is appended to the default search
+# path.
+if [ -d "$XDG_DATA_HOME/man" ]; then
+    export MANPATH=":$XDG_DATA_HOME/man"
+fi
+
+# Docker
+if [ -d "$XDG_CONFIG_HOME/docker" ]; then
+    export DOCKER_CONFIG="$XDG_CONFIG_HOME/docker"
 fi
