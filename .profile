@@ -35,6 +35,13 @@ if [ -d "$XDG_DATA_HOME/man" ]; then
     export MANPATH=":$XDG_DATA_HOME/man"
 fi
 
+# Append `$HOME/.local/lib/pkgconfig` to `$PKG_CONFIG_PATH`.
+# `pkg-config` will search for `*.pc` files in its default directories after
+# searching in `$PKG_CONFIG_PATH`.
+if [ -d "$HOME/.local/lib/pkgconfig" ]; then
+    export PKG_CONFIG_PATH="$PKG_CONFIG_PATH:$HOME/.local/lib/pkgconfig"
+fi
+
 # Docker
 if [ -d "$XDG_CONFIG_HOME/docker" ]; then
     export DOCKER_CONFIG="$XDG_CONFIG_HOME/docker"
